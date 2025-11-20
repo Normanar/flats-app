@@ -1,0 +1,368 @@
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { ElAutocomplete, ElInputNumber, ElCard, ElButton } from 'element-plus'
+import flatsData from '../data/flats.json'
+
+interface Filters {
+  areaFrom: number | null
+  areaTo: number | null
+  selectedRooms: number[]
+  address: string
+}
+
+const filters = ref<Filters>({
+  areaFrom: null,
+  areaTo: null,
+  selectedRooms: [],
+  address: ''
+})
+
+const toggleRoom = (room: number) => {
+  const index = filters.value.selectedRooms.indexOf(room)
+  if (index > -1) {
+    filters.value.selectedRooms.splice(index, 1)
+  } else {
+    filters.value.selectedRooms.push(room)
+  }
+}
+
+const isRoomSelected = (room: number) => {
+  return filters.value.selectedRooms.includes(room)
+}
+
+const allAddresses = ref<string[]>([])
+const debounceTimer = ref<number | null>(null)
+
+onMounted(() => {
+  const addresses = (flatsData as Array<{ address: string }>).map(flat => flat.address)
+  allAddresses.value = [...new Set(addresses)]
+})
+
+const searchAddresses = (queryString: string, callback: (suggestions: Array<{ value: string }>) => void) => {
+  if (debounceTimer.value) {
+    clearTimeout(debounceTimer.value)
+  }
+
+  debounceTimer.value = window.setTimeout(() => {
+    if (!queryString || queryString.trim() === '') {
+      callback([])
+      return
+    }
+
+    const searchTerm = queryString.toLowerCase().trim()
+    const suggestions = allAddresses.value
+      .filter(address => address.toLowerCase().includes(searchTerm))
+      .slice(0, 10)
+      .map(address => ({ value: address }))
+
+    callback(suggestions)
+  }, 1000)
+}
+
+const emit = defineEmits<{
+  (e: 'apply-filters', filters: Filters): void
+}>()
+
+defineExpose({
+  filters
+})
+
+const resetFilters = () => {
+  filters.value = {
+    areaFrom: null,
+    areaTo: null,
+    selectedRooms: [],
+    address: ''
+  }
+  emit('apply-filters', { ...filters.value })
+}
+
+const applyFilters = () => {
+  emit('apply-filters', { ...filters.value })
+}
+</script>
+
+<template>
+  <ElCard class="filters-panel">
+    <template #header>
+      <div class="filters-header">
+        <h3>Фильтры поиска</h3>
+      </div>
+    </template>
+
+    <div class="filters-content">
+      <div class="filter-group">
+        <label class="filter-label">Площадь квартиры (м²)</label>
+        <div class="filter-range">
+          <ElInputNumber
+            v-model="filters.areaFrom"
+            :min="0"
+            :max="filters.areaTo || 1000"
+            :precision="1"
+            placeholder="От"
+            class="filter-input"
+          />
+          <span class="range-separator">—</span>
+          <ElInputNumber
+            v-model="filters.areaTo"
+            :min="filters.areaFrom || 0"
+            :precision="1"
+            placeholder="До"
+            class="filter-input"
+          />
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="rooms-filter">
+          <span class="rooms-label">Квартиры</span>
+          <div class="rooms-buttons">
+            <button
+              v-for="room in [1, 2, 3, 4, 5]"
+              :key="room"
+              @click="toggleRoom(room)"
+              :class="['room-button', { active: isRoomSelected(room) }]"
+            >
+              {{ room === 5 ? '5+' : room }}
+            </button>
+          </div>
+          <span class="rooms-suffix">— КОМН.</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Адрес</label>
+        <ElAutocomplete
+          v-model="filters.address"
+          :fetch-suggestions="searchAddresses"
+          placeholder="Введите адрес для поиска"
+          clearable
+          class="filter-input-full"
+        />
+      </div>
+
+      <div class="filters-actions">
+        <ElButton @click="resetFilters" class="reset-button">Сбросить</ElButton>
+        <ElButton type="primary" @click="applyFilters" class="apply-button">Показать результат</ElButton>
+      </div>
+    </div>
+  </ElCard>
+</template>
+
+<style scoped>
+.filters-panel {
+  margin-bottom: 24px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+}
+
+.filters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filters-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.filters-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.filter-range {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-input {
+  flex: 1;
+}
+
+.filter-input-full {
+  width: 100%;
+}
+
+.range-separator {
+  color: var(--color-primary);
+  opacity: 0.8;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.filters-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 2px solid var(--color-border);
+}
+
+.reset-button {
+  flex: 1;
+  height: 44px;
+  font-weight: 600;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.reset-button:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.apply-button {
+  flex: 2;
+  height: 44px;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+  border: none;
+}
+
+.apply-button:hover {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+:deep(.el-input__wrapper) {
+  background-color: var(--color-background);
+  border-color: var(--color-border);
+  border-width: 2px;
+  transition: all 0.2s ease;
+}
+
+:deep(.el-input__wrapper:hover) {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+:deep(.el-input__wrapper.is-focus) {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+:deep(.el-input-number) {
+  width: 100%;
+}
+
+:deep(.el-input-number__increase),
+:deep(.el-input-number__decrease) {
+  color: var(--color-primary);
+}
+
+:deep(.el-input-number__increase:hover),
+:deep(.el-input-number__decrease:hover) {
+  color: #2563EB;
+}
+
+:deep(.el-card__header) {
+  padding: 20px 24px;
+  border-bottom: 2px solid var(--color-border);
+  background: linear-gradient(to bottom, rgba(59, 130, 246, 0.03), transparent);
+}
+
+:deep(.el-card__body) {
+  padding: 24px;
+}
+
+.rooms-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rooms-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.rooms-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.room-button {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--color-card);
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.room-button:hover {
+  border-color: var(--color-primary);
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.room-button.active {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+  border-color: var(--color-primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.room-button.active:hover {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+.rooms-suffix {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  opacity: 0.7;
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .rooms-filter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .rooms-suffix {
+    margin-left: 0;
+  }
+}
+</style>

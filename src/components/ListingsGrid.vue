@@ -1,0 +1,183 @@
+<script setup lang="ts">
+import { ref, computed, onMounted, watch } from 'vue'
+import { ElPagination } from 'element-plus'
+import ListingCard from './ListingCard.vue'
+import flatsData from '../data/flats.json'
+
+interface Flat {
+  id: number
+  price: number
+  area: number
+  rooms: number
+  address: string
+  image: string
+}
+
+interface Filters {
+  areaFrom: number | null
+  areaTo: number | null
+  selectedRooms: number[]
+  address: string
+}
+
+const props = defineProps<{
+  filters?: Filters
+}>()
+
+const allFlats = ref<Flat[]>([])
+const currentPage = ref(1)
+const pageSize = 9
+
+onMounted(() => {
+  allFlats.value = flatsData as Flat[]
+})
+
+const filteredFlats = computed(() => {
+  let result = [...allFlats.value]
+
+  if (props.filters) {
+    const { areaFrom, areaTo, selectedRooms, address } = props.filters
+
+    if (areaFrom !== null) {
+      result = result.filter(flat => flat.area >= areaFrom)
+    }
+
+    if (areaTo !== null) {
+      result = result.filter(flat => flat.area <= areaTo)
+    }
+
+    if (selectedRooms && selectedRooms.length > 0) {
+      result = result.filter(flat => {
+        if (selectedRooms.includes(5)) {
+          return flat.rooms >= 5 || selectedRooms.includes(flat.rooms)
+        }
+        return selectedRooms.includes(flat.rooms)
+      })
+    }
+
+    if (address && address.trim() !== '') {
+      const searchTerm = address.toLowerCase().trim()
+      result = result.filter(flat => 
+        flat.address.toLowerCase().includes(searchTerm)
+      )
+    }
+  }
+
+  return result
+})
+
+watch(() => props.filters, () => {
+  currentPage.value = 1
+}, { deep: true })
+
+const totalPages = computed(() => {
+  return Math.ceil(filteredFlats.value.length / pageSize)
+})
+
+const paginatedFlats = computed(() => {
+  const start = (currentPage.value - 1) * pageSize
+  const end = start + pageSize
+  return filteredFlats.value.slice(start, end)
+})
+
+const handlePageChange = (page: number) => {
+  currentPage.value = page
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+</script>
+
+<template>
+  <div class="listings-container">
+    <div class="listings-grid">
+      <ListingCard
+        v-for="flat in paginatedFlats"
+        :key="flat.id"
+        :flat="flat"
+      />
+    </div>
+    
+    <div class="pagination-wrapper" v-if="totalPages > 1">
+      <ElPagination
+        v-model:current-page="currentPage"
+        :page-size="pageSize"
+        :total="filteredFlats.length"
+        layout="prev, pager, next"
+        @current-change="handlePageChange"
+        class="pagination"
+      />
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.listings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+:deep(.el-pagination) {
+  --el-pagination-button-color: var(--color-text);
+  --el-pagination-hover-color: var(--color-primary);
+  --el-pagination-bg-color: var(--color-card);
+  --el-pagination-border-radius: 8px;
+}
+
+:deep(.el-pagination .btn-prev),
+:deep(.el-pagination .btn-next) {
+  background: var(--color-card);
+  border: 2px solid var(--color-border);
+  color: var(--color-text);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+:deep(.el-pagination .btn-prev:hover),
+:deep(.el-pagination .btn-next:hover) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+:deep(.el-pagination .number) {
+  background: var(--color-card);
+  border: 2px solid var(--color-border);
+  color: var(--color-text);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+:deep(.el-pagination .number:hover) {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+:deep(.el-pagination .number.is-active) {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+  border-color: var(--color-primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+@media (max-width: 768px) {
+  .listings-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+</style>

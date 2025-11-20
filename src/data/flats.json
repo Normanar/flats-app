@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "price": 28500000,
+    "area": 42.5,
+    "rooms": 1,
+    "address": "г. Астана, ул. Кунаева, д. 10",
+    "image": "/images/flat-1.png"
+  },
+  {
+    "id": 2,
+    "price": 35500000,
+    "area": 56.0,
+    "rooms": 2,
+    "address": "г. Астана, пр. Тауелсыздык, д. 25",
+    "image": "/images/flat-2.png"
+  },
+  {
+    "id": 3,
+    "price": 41000000,
+    "area": 64.3,
+    "rooms": 2,
+    "address": "г. Астана, ул. Мәңгілік Ел, д. 18",
+    "image": "/images/flat-3.png"
+  },
+  {
+    "id": 4,
+    "price": 52000000,
+    "area": 78.5,
+    "rooms": 3,
+    "address": "г. Астана, пр. Кабанбай батыра, д. 7",
+    "image": "/images/flat-4.png"
+  },
+  {
+    "id": 5,
+    "price": 61000000,
+    "area": 92.0,
+    "rooms": 3,
+    "address": "г. Астана, ул. Сарайшық, д. 15",
+    "image": "/images/flat-5.png"
+  },
+  {
+    "id": 6,
+    "price": 73000000,
+    "area": 115.7,
+    "rooms": 4,
+    "address": "г. Астана, ул. Туркестан, д. 5",
+    "image": "/images/flat-6.png"
+  },
+  {
+    "id": 7,
+    "price": 26000000,
+    "area": 38.2,
+    "rooms": 1,
+    "address": "г. Астана, ул. Пушкина, д. 3",
+    "image": "/images/flat-7.png"
+  },
+  {
+    "id": 8,
+    "price": 30500000,
+    "area": 49.9,
+    "rooms": 1,
+    "address": "г. Астана, пр. Абая, д. 40",
+    "image": "/images/flat-8.png"
+  },
+  {
+    "id": 9,
+    "price": 36800000,
+    "area": 59.4,
+    "rooms": 2,
+    "address": "г. Астана, ул. Валиханова, д. 8",
+    "image": "/images/flat-9.png"
+  },
+  {
+    "id": 10,
+    "price": 44500000,
+    "area": 71.0,
+    "rooms": 2,
+    "address": "г. Астана, ул. Бейбитшилик, д. 21",
+    "image": "/images/flat-10.png"
+  },
+  {
+    "id": 11,
+    "price": 49500000,
+    "area": 80.6,
+    "rooms": 3,
+    "address": "г. Астана, ул. Достык, д. 12",
+    "image": "/images/flat-11.png"
+  },
+  {
+    "id": 12,
+    "price": 54000000,
+    "area": 86.3,
+    "rooms": 3,
+    "address": "г. Астана, пр. Республики, д. 55",
+    "image": "/images/flat-12.png"
+  },
+  {
+    "id": 13,
+    "price": 62000000,
+    "area": 97.8,
+    "rooms": 3,
+    "address": "г. Астана, ул. Орынбор, д. 9",
+    "image": "/images/flat-13.png"
+  },
+  {
+    "id": 14,
+    "price": 69000000,
+    "area": 110.2,
+    "rooms": 4,
+    "address": "г. Астана, ул. Акмешит, д. 4",
+    "image": "/images/flat-14.png"
+  },
+  {
+    "id": 15,
+    "price": 75000000,
+    "area": 123.5,
+    "rooms": 4,
+    "address": "г. Астана, ул. Алихана Букейхана, д. 2",
+    "image": "/images/flat-15.png"
+  },
+  {
+    "id": 16,
+    "price": 29500000,
+    "area": 44.1,
+    "rooms": 1,
+    "address": "г. Астана, ул. Сарыарка, д. 30",
+    "image": "/images/flat-16.png"
+  },
+  {
+    "id": 17,
+    "price": 33500000,
+    "area": 53.7,
+    "rooms": 2,
+    "address": "г. Астана, пр. Богенбай батыра, д. 14",
+    "image": "/images/flat-17.png"
+  },
+  {
+    "id": 18,
+    "price": 38500000,
+    "area": 61.9,
+    "rooms": 2,
+    "address": "г. Астана, ул. Жубанова, д. 6",
+    "image": "/images/flat-18.png"
+  },
+  {
+    "id": 19,
+    "price": 45500000,
+    "area": 76.4,
+    "rooms": 3,
+    "address": "г. Астана, ул. Тlendиева, д. 11",
+    "image": "/images/flat-19.png"
+  },
+  {
+    "id": 20,
+    "price": 53000000,
+    "area": 88.8,
+    "rooms": 3,
+    "address": "г. Астана, ул. Улы Дала, д. 27",
+    "image": "/images/flat-20.png"
+  }
+]
