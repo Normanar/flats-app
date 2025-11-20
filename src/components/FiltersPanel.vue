@@ -39,17 +39,23 @@ onMounted(() => {
 })
 
 const searchAddresses = (queryString: string, callback: (suggestions: Array<{ value: string }>) => void) => {
+  if (!queryString || queryString.trim().length === 0) {
+    callback([])
+    return
+  }
+
   if (debounceTimer.value) {
     clearTimeout(debounceTimer.value)
   }
 
   debounceTimer.value = window.setTimeout(() => {
-    if (!queryString || queryString.trim() === '') {
+    const searchTerm = queryString.toLowerCase().trim()
+    
+    if (searchTerm.length === 0) {
       callback([])
       return
     }
 
-    const searchTerm = queryString.toLowerCase().trim()
     const suggestions = allAddresses.value
       .filter(address => address.toLowerCase().includes(searchTerm))
       .slice(0, 10)
@@ -99,6 +105,7 @@ const applyFilters = () => {
             :min="0"
             :max="filters.areaTo || 1000"
             :precision="1"
+            :controls="false"
             placeholder="От"
             class="filter-input"
           />
@@ -107,6 +114,7 @@ const applyFilters = () => {
             v-model="filters.areaTo"
             :min="filters.areaFrom || 0"
             :precision="1"
+            :controls="false"
             placeholder="До"
             class="filter-input"
           />
@@ -137,6 +145,7 @@ const applyFilters = () => {
           :fetch-suggestions="searchAddresses"
           placeholder="Введите адрес для поиска"
           clearable
+          :trigger-on-focus="false"
           class="filter-input-full"
         />
       </div>
