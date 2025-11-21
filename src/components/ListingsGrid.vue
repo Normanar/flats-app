@@ -33,15 +33,16 @@ const isLoading = ref(true)
 onMounted(() => {
   try {
     if (!flatsData || !Array.isArray(flatsData)) {
-      loadError.value = 'Произошла ошибка при загрузке данных. Попробуйте позже.'
+      loadError.value =
+        'Произошла ошибка при загрузке данных. Попробуйте позже.'
       allFlats.value = []
       isLoading.value = false
       return
     }
-    
+
     const flats = flatsData as Flat[]
-    
-    const validatedFlats = flats.filter(flat => {
+
+    const validatedFlats = flats.filter((flat) => {
       return (
         typeof flat.id === 'number' &&
         typeof flat.price === 'number' &&
@@ -54,14 +55,15 @@ onMounted(() => {
         flat.rooms > 0
       )
     })
-    
+
     if (validatedFlats.length === 0) {
-      loadError.value = 'Произошла ошибка при загрузке данных. Попробуйте позже.'
+      loadError.value =
+        'Произошла ошибка при загрузке данных. Попробуйте позже.'
       allFlats.value = []
       isLoading.value = false
       return
     }
-    
+
     allFlats.value = validatedFlats
   } catch (error) {
     loadError.value = 'Произошла ошибка при загрузке данных. Попробуйте позже.'
@@ -79,15 +81,15 @@ const filteredFlats = computed(() => {
     const { areaFrom, areaTo, selectedRooms, address } = props.filters
 
     if (areaFrom !== null) {
-      result = result.filter(flat => flat.area >= areaFrom)
+      result = result.filter((flat) => flat.area >= areaFrom)
     }
 
     if (areaTo !== null) {
-      result = result.filter(flat => flat.area <= areaTo)
+      result = result.filter((flat) => flat.area <= areaTo)
     }
 
     if (selectedRooms && selectedRooms.length > 0) {
-      result = result.filter(flat => {
+      result = result.filter((flat) => {
         if (selectedRooms.includes(5)) {
           return flat.rooms >= 5 || selectedRooms.includes(flat.rooms)
         }
@@ -97,8 +99,8 @@ const filteredFlats = computed(() => {
 
     if (address && address.trim() !== '') {
       const searchTerm = address.toLowerCase().trim()
-      result = result.filter(flat => 
-        flat.address.toLowerCase().includes(searchTerm)
+      result = result.filter((flat) =>
+        flat.address.toLowerCase().includes(searchTerm),
       )
     }
   }
@@ -106,9 +108,13 @@ const filteredFlats = computed(() => {
   return result
 })
 
-watch(() => props.filters, () => {
-  currentPage.value = 1
-}, { deep: true })
+watch(
+  () => props.filters,
+  () => {
+    currentPage.value = 1
+  },
+  { deep: true },
+)
 
 const totalPages = computed(() => {
   return Math.ceil(filteredFlats.value.length / pageSize)
@@ -139,10 +145,10 @@ const hasActiveFilters = computed(() => {
 const getResultsCountText = computed(() => {
   const count = filteredFlats.value.length
   if (count === 0) return ''
-  
+
   const lastDigit = count % 10
   const lastTwoDigits = count % 100
-  
+
   let word = 'квартир'
   if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
     word = 'квартир'
@@ -151,35 +157,64 @@ const getResultsCountText = computed(() => {
   } else if (lastDigit >= 2 && lastDigit <= 4) {
     word = 'квартиры'
   }
-  
+
   return `Найдено ${count} ${word}`
 })
-
 </script>
 
 <template>
   <section class="listings-container" aria-label="Список квартир">
-    <div v-if="isLoading" class="loading-container" role="status" aria-live="polite">
+    <div
+      v-if="isLoading"
+      class="loading-container"
+      role="status"
+      aria-live="polite"
+    >
       <div class="loading-spinner"></div>
       <span class="loading-text">Загрузка...</span>
     </div>
     <template v-else>
-      <div v-if="loadError" class="error-message" role="alert" aria-live="polite">
+      <div
+        v-if="loadError"
+        class="error-message"
+        role="alert"
+        aria-live="polite"
+      >
         {{ loadError }}
       </div>
       <template v-else>
-        <div v-if="getResultsCountText" class="results-count" aria-live="polite">
+        <div
+          v-if="getResultsCountText"
+          class="results-count"
+          aria-live="polite"
+        >
           {{ getResultsCountText }}
         </div>
-        
-        <div v-if="filteredFlats.length === 0 && hasActiveFilters" class="empty-message" role="status" aria-live="polite">
+
+        <div
+          v-if="filteredFlats.length === 0 && hasActiveFilters"
+          class="empty-message"
+          role="status"
+          aria-live="polite"
+        >
           Ничего не найдено
         </div>
-        <div v-else-if="filteredFlats.length === 0" class="empty-message" role="status" aria-live="polite">
+        <div
+          v-else-if="filteredFlats.length === 0"
+          class="empty-message"
+          role="status"
+          aria-live="polite"
+        >
           Квартиры не найдены
         </div>
         <template v-else>
-          <TransitionGroup name="list" tag="div" class="listings-grid" role="list" :aria-label="`Список из ${paginatedFlats.length} квартир`">
+          <TransitionGroup
+            name="list"
+            tag="div"
+            class="listings-grid"
+            role="list"
+            :aria-label="`Список из ${paginatedFlats.length} квартир`"
+          >
             <ListingCard
               v-for="(flat, index) in paginatedFlats"
               :key="flat.id"
@@ -188,8 +223,12 @@ const getResultsCountText = computed(() => {
               :style="{ '--delay': `${index * 0.05}s` }"
             />
           </TransitionGroup>
-          
-          <nav class="pagination-wrapper" v-if="totalPages > 1" aria-label="Навигация по страницам">
+
+          <nav
+            class="pagination-wrapper"
+            v-if="totalPages > 1"
+            aria-label="Навигация по страницам"
+          >
             <ElPagination
               v-model:current-page="currentPage"
               :page-size="pageSize"
@@ -340,7 +379,7 @@ const getResultsCountText = computed(() => {
 }
 
 :deep(.el-pagination .number.is-active) {
-  background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2563eb 100%);
   border-color: var(--color-primary);
   color: white;
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
@@ -386,7 +425,7 @@ const getResultsCountText = computed(() => {
     width: 100%;
     max-width: 100%;
   }
-  
+
   .listings-container {
     gap: 20px;
     width: 100%;
@@ -401,20 +440,20 @@ const getResultsCountText = computed(() => {
     width: 100%;
     max-width: 100%;
   }
-  
+
   .listings-container {
     gap: 16px;
     width: 100%;
     max-width: 100%;
   }
-  
+
   .pagination-wrapper {
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
     padding: 16px 0;
   }
-  
+
   :deep(.el-pagination) {
     width: 100%;
     max-width: 100%;
@@ -428,19 +467,19 @@ const getResultsCountText = computed(() => {
     grid-template-columns: 1fr;
     gap: 12px;
   }
-  
+
   .listings-container {
     gap: 16px;
   }
-  
+
   .pagination-wrapper {
     padding: 16px 0;
   }
-  
+
   :deep(.el-pagination) {
     gap: 8px;
   }
-  
+
   :deep(.el-pagination .el-pager) {
     gap: 8px;
   }
@@ -450,33 +489,33 @@ const getResultsCountText = computed(() => {
   .listings-grid {
     gap: 10px;
   }
-  
+
   .listings-container {
     gap: 12px;
   }
-  
+
   .results-count {
     font-size: 12px;
     margin-bottom: 10px;
   }
-  
+
   .empty-message {
     padding: 32px 12px;
     font-size: 14px;
   }
-  
+
   .pagination-wrapper {
     padding: 12px 0;
   }
-  
+
   :deep(.el-pagination) {
     gap: 6px;
   }
-  
+
   :deep(.el-pagination .el-pager) {
     gap: 6px;
   }
-  
+
   :deep(.el-pagination .btn-prev),
   :deep(.el-pagination .btn-next),
   :deep(.el-pagination .number) {

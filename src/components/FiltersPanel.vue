@@ -14,7 +14,7 @@ const filters = ref<Filters>({
   areaFrom: null,
   areaTo: null,
   selectedRooms: [],
-  address: ''
+  address: '',
 })
 
 const toggleRoom = (room: number) => {
@@ -38,7 +38,10 @@ onMounted(() => {
     if (Array.isArray(flatsData)) {
       const addresses = flatsData
         .map((flat: { address: string }) => flat?.address)
-        .filter((address): address is string => typeof address === 'string' && address.length > 0)
+        .filter(
+          (address): address is string =>
+            typeof address === 'string' && address.length > 0,
+        )
       allAddresses.value = [...new Set(addresses)]
     }
   } catch (error) {
@@ -54,7 +57,10 @@ onUnmounted(() => {
   }
 })
 
-const searchAddresses = (queryString: string, callback: (suggestions: Array<{ value: string }>) => void) => {
+const searchAddresses = (
+  queryString: string,
+  callback: (suggestions: Array<{ value: string }>) => void,
+) => {
   if (!queryString || queryString.trim().length === 0) {
     callback([])
     return
@@ -66,16 +72,16 @@ const searchAddresses = (queryString: string, callback: (suggestions: Array<{ va
 
   debounceTimer.value = setTimeout(() => {
     const searchTerm = queryString.toLowerCase().trim()
-    
+
     if (searchTerm.length === 0) {
       callback([])
       return
     }
 
     const suggestions = allAddresses.value
-      .filter(address => address.toLowerCase().includes(searchTerm))
+      .filter((address) => address.toLowerCase().includes(searchTerm))
       .slice(0, 10)
-      .map(address => ({ value: address }))
+      .map((address) => ({ value: address }))
 
     callback(suggestions)
   }, 500)
@@ -86,7 +92,7 @@ const emit = defineEmits<{
 }>()
 
 defineExpose({
-  filters
+  filters,
 })
 
 const resetFilters = () => {
@@ -94,7 +100,7 @@ const resetFilters = () => {
     areaFrom: null,
     areaTo: null,
     selectedRooms: [],
-    address: ''
+    address: '',
   }
   emit('apply-filters', { ...filters.value })
 }
@@ -132,7 +138,9 @@ const applyFilters = () => {
     <div class="filters-content">
       <div class="filters-row">
         <div class="filter-group">
-          <label class="filter-label" for="area-from-input">Площадь квартиры (м²)</label>
+          <label class="filter-label" for="area-from-input"
+            >Площадь квартиры (м²)</label
+          >
           <div class="filter-range" role="group" aria-label="Диапазон площади">
             <ElInputNumber
               id="area-from-input"
@@ -141,7 +149,10 @@ const applyFilters = () => {
               :precision="1"
               :controls="false"
               placeholder="От"
-              :class="['filter-input', { 'filter-input-error': !isAreaRangeValid }]"
+              :class="[
+                'filter-input',
+                { 'filter-input-error': !isAreaRangeValid },
+              ]"
               :aria-invalid="!isAreaRangeValid"
               :aria-describedby="areaValidationError ? 'area-error' : undefined"
             />
@@ -153,12 +164,20 @@ const applyFilters = () => {
               :precision="1"
               :controls="false"
               placeholder="До"
-              :class="['filter-input', { 'filter-input-error': !isAreaRangeValid }]"
+              :class="[
+                'filter-input',
+                { 'filter-input-error': !isAreaRangeValid },
+              ]"
               :aria-invalid="!isAreaRangeValid"
               :aria-describedby="areaValidationError ? 'area-error' : undefined"
             />
           </div>
-          <div v-if="areaValidationError" id="area-error" class="validation-error" role="alert">
+          <div
+            v-if="areaValidationError"
+            id="area-error"
+            class="validation-error"
+            role="alert"
+          >
             {{ areaValidationError }}
           </div>
         </div>
@@ -166,7 +185,11 @@ const applyFilters = () => {
         <div class="filter-group">
           <div class="rooms-filter" role="group" aria-label="Количество комнат">
             <span class="rooms-label" id="rooms-label">Количество комнат</span>
-            <div class="rooms-buttons" role="group" aria-labelledby="rooms-label">
+            <div
+              class="rooms-buttons"
+              role="group"
+              aria-labelledby="rooms-label"
+            >
               <button
                 v-for="room in [1, 2, 3, 4, 5]"
                 :key="room"
@@ -195,20 +218,28 @@ const applyFilters = () => {
         />
       </div>
 
-      <div class="filters-actions" role="group" aria-label="Действия с фильтрами">
-        <ElButton 
-          @click="resetFilters" 
+      <div
+        class="filters-actions"
+        role="group"
+        aria-label="Действия с фильтрами"
+      >
+        <ElButton
+          @click="resetFilters"
           class="reset-button"
           aria-label="Сбросить все фильтры"
         >
           Сбросить
         </ElButton>
-        <ElButton 
-          type="primary" 
-          @click="applyFilters" 
+        <ElButton
+          type="primary"
+          @click="applyFilters"
           class="apply-button"
           :disabled="!isAreaRangeValid"
-          :aria-label="isAreaRangeValid ? 'Применить фильтры' : 'Исправьте ошибки в фильтрах перед применением'"
+          :aria-label="
+            isAreaRangeValid
+              ? 'Применить фильтры'
+              : 'Исправьте ошибки в фильтрах перед применением'
+          "
         >
           Показать результат
         </ElButton>
@@ -252,7 +283,7 @@ const applyFilters = () => {
   font-size: clamp(14px, 3.5vw, 16px);
   font-weight: 700;
   color: var(--color-primary);
-  background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2563eb 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -342,14 +373,14 @@ const applyFilters = () => {
   min-height: 44px;
   font-weight: 600;
   font-size: clamp(13px, 3.2vw, 14px);
-  background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2563eb 100%);
   border: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
 .apply-button:hover {
-  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
 }
@@ -403,7 +434,7 @@ const applyFilters = () => {
 
 :deep(.el-input-number__increase:hover),
 :deep(.el-input-number__decrease:hover) {
-  color: #2563EB;
+  color: #2563eb;
 }
 
 :deep(.el-card__header) {
@@ -468,18 +499,17 @@ const applyFilters = () => {
 }
 
 .room-button.active {
-  background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2563eb 100%);
   border-color: var(--color-primary);
   color: white;
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
 }
 
 .room-button.active:hover {
-  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
 }
-
 
 .validation-error {
   font-size: clamp(11px, 2.5vw, 12px);
@@ -502,13 +532,13 @@ const applyFilters = () => {
   .filters-panel {
     margin-bottom: 16px;
   }
-  
+
   .filters-content {
     gap: 12px;
     width: 100%;
     max-width: 100%;
   }
-  
+
   .filters-row {
     flex-direction: column;
     align-items: stretch;
@@ -516,13 +546,13 @@ const applyFilters = () => {
     width: 100%;
     max-width: 100%;
   }
-  
+
   .filter-group {
     gap: 6px;
     width: 100%;
     max-width: 100%;
   }
-  
+
   .rooms-filter {
     flex-direction: column;
     align-items: flex-start;
@@ -530,20 +560,20 @@ const applyFilters = () => {
     width: 100%;
     max-width: 100%;
   }
-  
+
   .rooms-buttons {
     width: 100%;
     max-width: 100%;
     justify-content: flex-start;
   }
-  
+
   .filters-actions {
     flex-direction: column;
     gap: 8px;
     width: 100%;
     max-width: 100%;
   }
-  
+
   .reset-button,
   .apply-button {
     width: 100%;
@@ -556,39 +586,39 @@ const applyFilters = () => {
   .filters-panel {
     margin-bottom: 12px;
   }
-  
+
   .filters-content {
     gap: 10px;
   }
-  
+
   .filters-row {
     gap: 12px;
   }
-  
+
   .filter-range {
     gap: 8px;
     width: 100%;
     max-width: 100%;
   }
-  
+
   .filter-input {
     max-width: calc(50% - 4px);
   }
-  
+
   :deep(.el-input-number) {
     max-width: 100%;
   }
-  
+
   :deep(.el-input-number .el-input__wrapper) {
     max-width: 100%;
   }
-  
+
   .rooms-buttons {
     gap: 6px;
     width: 100%;
     max-width: 100%;
   }
-  
+
   .room-button {
     flex: 1;
     min-width: calc(33.333% - 4px);
@@ -600,19 +630,19 @@ const applyFilters = () => {
   .filters-panel {
     margin-bottom: 12px;
   }
-  
+
   :deep(.el-card__header) {
     padding: 10px 12px;
   }
-  
+
   :deep(.el-card__body) {
     padding: 12px;
   }
-  
+
   .filter-range {
     gap: 8px;
   }
-  
+
   .rooms-buttons {
     gap: 4px;
   }
@@ -622,42 +652,42 @@ const applyFilters = () => {
   .filters-panel {
     margin-bottom: 10px;
   }
-  
+
   :deep(.el-card__header) {
     padding: 8px 10px;
   }
-  
+
   :deep(.el-card__header h3) {
     font-size: 14px;
   }
-  
+
   :deep(.el-card__body) {
     padding: 10px;
   }
-  
+
   .filters-content {
     gap: 10px;
   }
-  
+
   .filters-row {
     gap: 12px;
   }
-  
+
   .filter-range {
     flex-direction: column;
     gap: 6px;
     align-items: stretch;
   }
-  
+
   .range-separator {
     display: none;
   }
-  
+
   .rooms-buttons {
     flex-wrap: wrap;
     gap: 6px;
   }
-  
+
   .room-button {
     flex: 1;
     min-width: calc(50% - 3px);

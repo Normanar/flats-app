@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import FiltersPanel from "./components/FiltersPanel.vue";
-import ListingsGrid from "./components/ListingsGrid.vue";
+import FiltersPanel from './components/FiltersPanel.vue'
+import ListingsGrid from './components/ListingsGrid.vue'
 
 interface Filters {
   areaFrom: number | null
@@ -17,18 +17,16 @@ const handleApplyFilters = (filters: Filters) => {
     areaFrom: filters.areaFrom,
     areaTo: filters.areaTo,
     selectedRooms: [...filters.selectedRooms],
-    address: filters.address
+    address: filters.address,
   }
 }
 </script>
 
 <template>
   <div class="container">
-    <FiltersPanel @apply-filters="handleApplyFilters"/>
-    <ListingsGrid :filters="activeFilters"/>
+    <FiltersPanel @apply-filters="handleApplyFilters" />
+    <ListingsGrid :filters="activeFilters" />
   </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

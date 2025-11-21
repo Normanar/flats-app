@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import Home from "./Home.vue";
+import Home from './Home.vue'
 </script>
 
 <template>
-  <Home/>
+  <Home />
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

@@ -21,7 +21,7 @@ const formatPrice = (price: number): string => {
   return new Intl.NumberFormat('ru-RU', {
     style: 'currency',
     currency: 'KZT',
-    maximumFractionDigits: 0
+    maximumFractionDigits: 0,
   }).format(price)
 }
 
@@ -35,11 +35,15 @@ const handleImageLoad = () => {
 </script>
 
 <template>
-  <article class="listing-card" role="article" :aria-label="`Квартира по адресу ${flat.address}, ${flat.rooms} комнат, ${flat.area} м²`">
+  <article
+    class="listing-card"
+    role="article"
+    :aria-label="`Квартира по адресу ${flat.address}, ${flat.rooms} комнат, ${flat.area} м²`"
+  >
     <div class="card-image">
-      <img 
+      <img
         v-if="!imageError"
-        :src="flat.image" 
+        :src="flat.image"
         :alt="`Фото квартиры по адресу ${flat.address}`"
         loading="lazy"
         @error="handleImageError"
@@ -52,15 +56,21 @@ const handleImageLoad = () => {
       </div>
     </div>
     <div class="card-content">
-      <div class="card-price" aria-label="Цена">{{ formatPrice(flat.price) }}</div>
+      <div class="card-price" aria-label="Цена">
+        {{ formatPrice(flat.price) }}
+      </div>
       <div class="card-info" role="group" aria-label="Характеристики квартиры">
         <div class="info-item">
           <span class="info-label">Площадь:</span>
-          <span class="info-value" aria-label="Площадь">{{ flat.area }} м²</span>
+          <span class="info-value" aria-label="Площадь"
+            >{{ flat.area }} м²</span
+          >
         </div>
         <div class="info-item">
           <span class="info-label">Комнат:</span>
-          <span class="info-value" aria-label="Количество комнат">{{ flat.rooms }}</span>
+          <span class="info-value" aria-label="Количество комнат">{{
+            flat.rooms
+          }}</span>
         </div>
       </div>
       <div class="card-address" aria-label="Адрес">{{ flat.address }}</div>
@@ -111,7 +121,9 @@ const handleImageLoad = () => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .card-image img.image-loading {
@@ -159,7 +171,7 @@ const handleImageLoad = () => {
   font-size: clamp(18px, 4vw, 22px);
   font-weight: 700;
   color: var(--color-primary);
-  background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2563eb 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -204,7 +216,7 @@ const handleImageLoad = () => {
   .card-image {
     height: clamp(160px, 35vw, 180px);
   }
-  
+
   .card-content {
     padding: 14px;
   }
@@ -215,12 +227,12 @@ const handleImageLoad = () => {
     padding: 12px;
     gap: 10px;
   }
-  
+
   .card-info {
     gap: 12px;
     padding: 10px 0;
   }
-  
+
   .listing-card:hover {
     transform: none;
   }
@@ -230,16 +242,15 @@ const handleImageLoad = () => {
   .card-image {
     height: 150px;
   }
-  
+
   .card-content {
     padding: 10px;
     gap: 8px;
   }
-  
+
   .card-info {
     gap: 10px;
     padding: 8px 0;
   }
 }
 </style>
-
