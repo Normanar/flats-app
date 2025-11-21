@@ -132,7 +132,13 @@ const handlePageChange = (page: number) => {
   --el-pagination-button-color: var(--color-text);
   --el-pagination-hover-color: var(--color-primary);
   --el-pagination-bg-color: var(--color-card);
-  --el-pagination-border-radius: 8px;
+  --el-pagination-border-radius: 50%;
+  gap: 12px;
+}
+
+:deep(.el-pagination .el-pager) {
+  display: flex;
+  gap: 12px;
 }
 
 :deep(.el-pagination .btn-prev),
@@ -142,6 +148,10 @@ const handlePageChange = (page: number) => {
   color: var(--color-text);
   font-weight: 600;
   transition: all 0.2s ease;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
 }
 
 :deep(.el-pagination .btn-prev:hover),
@@ -159,6 +169,10 @@ const handlePageChange = (page: number) => {
   color: var(--color-text);
   font-weight: 600;
   transition: all 0.2s ease;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
 }
 
 :deep(.el-pagination .number:hover) {
