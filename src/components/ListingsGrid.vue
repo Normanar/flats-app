@@ -27,9 +27,40 @@ const props = defineProps<{
 const allFlats = ref<Flat[]>([])
 const currentPage = ref(1)
 const pageSize = 9
+const loadError = ref<string | null>(null)
 
 onMounted(() => {
-  allFlats.value = flatsData as Flat[]
+  try {
+    if (!flatsData || !Array.isArray(flatsData)) {
+      throw new Error('Неверный формат данных')
+    }
+    
+    const flats = flatsData as Flat[]
+    
+    const validatedFlats = flats.filter(flat => {
+      return (
+        typeof flat.id === 'number' &&
+        typeof flat.price === 'number' &&
+        typeof flat.area === 'number' &&
+        typeof flat.rooms === 'number' &&
+        typeof flat.address === 'string' &&
+        typeof flat.image === 'string' &&
+        flat.price > 0 &&
+        flat.area > 0 &&
+        flat.rooms > 0
+      )
+    })
+    
+    if (validatedFlats.length === 0) {
+      throw new Error('Нет валидных данных о квартирах')
+    }
+    
+    allFlats.value = validatedFlats
+  } catch (error) {
+    loadError.value = 'Произошла ошибка при загрузке данных. Попробуйте позже.'
+    console.error('Ошибка загрузки квартир:', error)
+    allFlats.value = []
+  }
 })
 
 const filteredFlats = computed(() => {
@@ -88,24 +119,32 @@ const handlePageChange = (page: number) => {
 
 <template>
   <div class="listings-container">
-    <div class="listings-grid">
-      <ListingCard
-        v-for="flat in paginatedFlats"
-        :key="flat.id"
-        :flat="flat"
-      />
+    <div v-if="loadError" class="error-message">
+      {{ loadError }}
     </div>
-    
-    <div class="pagination-wrapper" v-if="totalPages > 1">
-      <ElPagination
-        v-model:current-page="currentPage"
-        :page-size="pageSize"
-        :total="filteredFlats.length"
-        layout="prev, pager, next"
-        @current-change="handlePageChange"
-        class="pagination"
-      />
+    <div v-else-if="paginatedFlats.length === 0" class="empty-message">
+      Квартиры не найдены
     </div>
+    <template v-else>
+      <div class="listings-grid">
+        <ListingCard
+          v-for="flat in paginatedFlats"
+          :key="flat.id"
+          :flat="flat"
+        />
+      </div>
+      
+      <div class="pagination-wrapper" v-if="totalPages > 1">
+        <ElPagination
+          v-model:current-page="currentPage"
+          :page-size="pageSize"
+          :total="filteredFlats.length"
+          layout="prev, pager, next"
+          @current-change="handlePageChange"
+          class="pagination"
+        />
+      </div>
+    </template>
   </div>
 </template>
 
@@ -186,6 +225,25 @@ const handlePageChange = (page: number) => {
   border-color: var(--color-primary);
   color: white;
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.error-message {
+  padding: 24px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  color: #dc2626;
+  font-size: 14px;
+  text-align: center;
+  margin: 24px 0;
+}
+
+.empty-message {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--color-text);
+  opacity: 0.6;
+  font-size: 16px;
 }
 
 @media (max-width: 768px) {

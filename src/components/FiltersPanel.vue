@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { ElAutocomplete, ElInputNumber, ElCard, ElButton } from 'element-plus'
 import flatsData from '../data/flats.json'
 
@@ -34,8 +34,17 @@ const allAddresses = ref<string[]>([])
 const debounceTimer = ref<number | null>(null)
 
 onMounted(() => {
-  const addresses = (flatsData as Array<{ address: string }>).map(flat => flat.address)
-  allAddresses.value = [...new Set(addresses)]
+  if (Array.isArray(flatsData)) {
+    const addresses = flatsData.map((flat: { address: string }) => flat.address)
+    allAddresses.value = [...new Set(addresses)]
+  }
+})
+
+onUnmounted(() => {
+  if (debounceTimer.value) {
+    clearTimeout(debounceTimer.value)
+    debounceTimer.value = null
+  }
 })
 
 const searchAddresses = (queryString: string, callback: (suggestions: Array<{ value: string }>) => void) => {
@@ -83,7 +92,24 @@ const resetFilters = () => {
   emit('apply-filters', { ...filters.value })
 }
 
+const isAreaRangeValid = computed(() => {
+  if (filters.value.areaFrom === null || filters.value.areaTo === null) {
+    return true
+  }
+  return filters.value.areaFrom <= filters.value.areaTo
+})
+
+const areaValidationError = computed(() => {
+  if (!isAreaRangeValid.value) {
+    return 'Значение "От" не может быть больше значения "До"'
+  }
+  return null
+})
+
 const applyFilters = () => {
+  if (!isAreaRangeValid.value) {
+    return
+  }
   emit('apply-filters', { ...filters.value })
 }
 </script>
@@ -104,21 +130,23 @@ const applyFilters = () => {
             <ElInputNumber
               v-model="filters.areaFrom"
               :min="0"
-              :max="filters.areaTo || 1000"
               :precision="1"
               :controls="false"
               placeholder="От"
-              class="filter-input"
+              :class="['filter-input', { 'filter-input-error': !isAreaRangeValid }]"
             />
             <span class="range-separator">—</span>
             <ElInputNumber
               v-model="filters.areaTo"
-              :min="filters.areaFrom || 0"
+              :min="0"
               :precision="1"
               :controls="false"
               placeholder="До"
-              class="filter-input"
+              :class="['filter-input', { 'filter-input-error': !isAreaRangeValid }]"
             />
+          </div>
+          <div v-if="areaValidationError" class="validation-error">
+            {{ areaValidationError }}
           </div>
         </div>
 
@@ -154,7 +182,14 @@ const applyFilters = () => {
 
       <div class="filters-actions">
         <ElButton @click="resetFilters" class="reset-button">Сбросить</ElButton>
-        <ElButton type="primary" @click="applyFilters" class="apply-button">Показать результат</ElButton>
+        <ElButton 
+          type="primary" 
+          @click="applyFilters" 
+          class="apply-button"
+          :disabled="!isAreaRangeValid"
+        >
+          Показать результат
+        </ElButton>
       </div>
     </div>
   </ElCard>
@@ -392,6 +427,23 @@ const applyFilters = () => {
   font-weight: 600;
   color: var(--color-text);
   opacity: 0.7;
+}
+
+.validation-error {
+  font-size: 12px;
+  color: #ef4444;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.filter-input-error :deep(.el-input__wrapper) {
+  border-color: #ef4444;
+}
+
+.filter-input-error :deep(.el-input__wrapper:hover),
+.filter-input-error :deep(.el-input__wrapper.is-focus) {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
 @media (max-width: 768px) {
