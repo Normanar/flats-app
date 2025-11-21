@@ -218,7 +218,7 @@ const getResultsCountText = computed(() => {
   gap: clamp(16px, 4vw, 24px);
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 .list-enter-active {
