@@ -254,7 +254,7 @@ const getResultsCountText = computed(() => {
   min-height: 200px;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 .listings-grid {
@@ -266,15 +266,35 @@ const getResultsCountText = computed(() => {
   overflow: hidden;
 }
 
-@keyframes fadeInCard {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.list-enter-active {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--delay, 0s);
+}
+
+.list-leave-active {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: absolute;
+  width: 100%;
+}
+
+.list-move {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.list-enter-from {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+}
+
+.list-leave-to {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.list-enter-to,
+.list-leave-from {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .loading-container {
@@ -342,12 +362,17 @@ const getResultsCountText = computed(() => {
   border: 2px solid var(--color-border);
   color: var(--color-text);
   font-weight: 600;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
   border-radius: 50%;
   width: clamp(40px, 9vw, 44px);
   height: clamp(40px, 9vw, 44px);
   min-width: clamp(40px, 9vw, 44px);
   min-height: 44px;
+  will-change: transform;
 }
 
 :deep(.el-pagination .btn-prev:hover),
@@ -364,12 +389,17 @@ const getResultsCountText = computed(() => {
   border: 2px solid var(--color-border);
   color: var(--color-text);
   font-weight: 600;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
   border-radius: 50%;
   width: clamp(40px, 9vw, 44px);
   height: clamp(40px, 9vw, 44px);
   min-width: clamp(40px, 9vw, 44px);
   min-height: 44px;
+  will-change: transform;
 }
 
 :deep(.el-pagination .number:hover) {

@@ -254,11 +254,12 @@ const applyFilters = () => {
   background: var(--color-card);
   border: 1px solid var(--color-border);
   box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
-  transition: all 0.3s ease;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
   animation: slideDown 0.3s ease-out;
   width: 100%;
   max-width: 100%;
   overflow: hidden;
+  will-change: transform, opacity;
 }
 
 @keyframes slideDown {
@@ -383,6 +384,7 @@ const applyFilters = () => {
   background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  will-change: transform;
 }
 
 :deep(.el-input__wrapper) {
@@ -482,12 +484,17 @@ const applyFilters = () => {
   font-weight: 600;
   color: var(--color-text);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  will-change: transform;
 }
 
 .room-button:hover {
@@ -572,6 +579,10 @@ const applyFilters = () => {
     gap: 8px;
     width: 100%;
     max-width: 100%;
+  }
+
+  .filters-actions .el-button+.el-button {
+    margin-left: 0;
   }
 
   .reset-button,

@@ -84,13 +84,15 @@ const handleImageLoad = () => {
   border: 1px solid var(--color-border);
   border-radius: 12px;
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   height: 100%;
   width: 100%;
   max-width: 100%;
+  will-change: transform;
 }
 
 .listing-card:hover {
@@ -100,12 +102,16 @@ const handleImageLoad = () => {
 
 .listing-card:active {
   transform: translateY(-2px) scale(0.99);
-  transition: all 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 @media (hover: none) {
   .listing-card:active {
     transform: scale(0.97);
+  }
+  
+  .listing-card:hover {
+    transform: none;
   }
 }
 
@@ -122,8 +128,9 @@ const handleImageLoad = () => {
   height: 100%;
   object-fit: cover;
   transition:
-    transform 0.3s ease,
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.3s ease;
+  will-change: transform;
 }
 
 .card-image img.image-loading {
@@ -232,9 +239,23 @@ const handleImageLoad = () => {
     gap: 12px;
     padding: 10px 0;
   }
+}
 
-  .listing-card:hover {
-    transform: none;
+@media (prefers-reduced-motion: reduce) {
+  .listing-card,
+  .filters-panel,
+  .room-button,
+  :deep(.el-pagination .btn-prev),
+  :deep(.el-pagination .btn-next),
+  :deep(.el-pagination .number) {
+    transition: none;
+    animation: none;
+  }
+  
+  .list-enter-active,
+  .list-leave-active,
+  .list-move {
+    transition: none;
   }
 }
 
