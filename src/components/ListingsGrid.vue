@@ -268,6 +268,9 @@ const getResultsCountText = computed(() => {
 
 .list-enter-active {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.list-enter-active[style*="--delay"] {
   transition-delay: var(--delay, 0s);
 }
 
