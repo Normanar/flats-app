@@ -158,7 +158,7 @@ const applyFilters = () => {
 
         <div class="filter-group">
           <div class="rooms-filter" role="group" aria-label="Количество комнат">
-            <span class="rooms-label" id="rooms-label">Квартиры</span>
+            <span class="rooms-label" id="rooms-label">Количество комнат</span>
             <div class="rooms-buttons" role="group" aria-labelledby="rooms-label">
               <button
                 v-for="room in [1, 2, 3, 4, 5]"
@@ -171,7 +171,6 @@ const applyFilters = () => {
                 {{ room === 5 ? '5+' : room }}
               </button>
             </div>
-            <span class="rooms-suffix" aria-hidden="true">— КОМН.</span>
           </div>
         </div>
       </div>
@@ -430,6 +429,7 @@ const applyFilters = () => {
   flex-wrap: wrap;
   width: 100%;
   max-width: 100%;
+  justify-content: flex-end;
 }
 
 .room-button {
@@ -473,12 +473,6 @@ const applyFilters = () => {
   box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
 }
 
-.rooms-suffix {
-  font-size: clamp(11px, 2.5vw, 12px);
-  font-weight: 600;
-  color: var(--color-text);
-  opacity: 0.7;
-}
 
 .validation-error {
   font-size: clamp(11px, 2.5vw, 12px);
@@ -534,10 +528,6 @@ const applyFilters = () => {
     width: 100%;
     max-width: 100%;
     justify-content: flex-start;
-  }
-  
-  .rooms-suffix {
-    margin-left: 0;
   }
   
   .filters-actions {
