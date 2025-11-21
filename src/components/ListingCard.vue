@@ -74,7 +74,7 @@ const handleImageLoad = () => {
   border: 1px solid var(--color-border);
   border-radius: 12px;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -82,8 +82,19 @@ const handleImageLoad = () => {
 }
 
 .listing-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-4px) scale(1.01);
   box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+}
+
+.listing-card:active {
+  transform: translateY(-2px) scale(0.99);
+  transition: all 0.1s ease;
+}
+
+@media (hover: none) {
+  .listing-card:active {
+    transform: scale(0.97);
+  }
 }
 
 .card-image {
@@ -131,6 +142,7 @@ const handleImageLoad = () => {
 
 .listing-card:hover .card-image img {
   transform: scale(1.05);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .card-content {

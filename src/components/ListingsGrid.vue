@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, watch, TransitionGroup } from 'vue'
 import { ElPagination } from 'element-plus'
 import ListingCard from './ListingCard.vue'
 import flatsData from '../data/flats.json'
@@ -28,6 +28,7 @@ const allFlats = ref<Flat[]>([])
 const currentPage = ref(1)
 const pageSize = 9
 const loadError = ref<string | null>(null)
+const isLoading = ref(true)
 
 onMounted(() => {
   try {
@@ -60,6 +61,8 @@ onMounted(() => {
     loadError.value = 'Произошла ошибка при загрузке данных. Попробуйте позже.'
     console.error('Ошибка загрузки квартир:', error)
     allFlats.value = []
+  } finally {
+    isLoading.value = false
   }
 })
 
@@ -145,45 +148,53 @@ const getResultsCountText = computed(() => {
   
   return `Найдено ${count} ${word}`
 })
+
 </script>
 
 <template>
   <section class="listings-container" aria-label="Список квартир">
-    <div v-if="loadError" class="error-message" role="alert" aria-live="polite">
-      {{ loadError }}
+    <div v-if="isLoading" class="loading-container" role="status" aria-live="polite">
+      <div class="loading-spinner"></div>
+      <span class="loading-text">Загрузка...</span>
     </div>
     <template v-else>
-      <div v-if="getResultsCountText" class="results-count" aria-live="polite">
-        {{ getResultsCountText }}
-      </div>
-      
-      <div v-if="filteredFlats.length === 0 && hasActiveFilters" class="empty-message" role="status" aria-live="polite">
-        Ничего не найдено
-      </div>
-      <div v-else-if="filteredFlats.length === 0" class="empty-message" role="status" aria-live="polite">
-        Квартиры не найдены
+      <div v-if="loadError" class="error-message" role="alert" aria-live="polite">
+        {{ loadError }}
       </div>
       <template v-else>
-        <div class="listings-grid" role="list" :aria-label="`Список из ${paginatedFlats.length} квартир`">
-          <ListingCard
-            v-for="flat in paginatedFlats"
-            :key="flat.id"
-            :flat="flat"
-            role="listitem"
-          />
+        <div v-if="getResultsCountText" class="results-count" aria-live="polite">
+          {{ getResultsCountText }}
         </div>
         
-        <nav class="pagination-wrapper" v-if="totalPages > 1" aria-label="Навигация по страницам">
-          <ElPagination
-            v-model:current-page="currentPage"
-            :page-size="pageSize"
-            :total="filteredFlats.length"
-            layout="prev, pager, next"
-            @current-change="handlePageChange"
-            class="pagination"
-            :aria-label="`Страница ${currentPage} из ${totalPages}`"
-          />
-        </nav>
+        <div v-if="filteredFlats.length === 0 && hasActiveFilters" class="empty-message" role="status" aria-live="polite">
+          Ничего не найдено
+        </div>
+        <div v-else-if="filteredFlats.length === 0" class="empty-message" role="status" aria-live="polite">
+          Квартиры не найдены
+        </div>
+        <template v-else>
+          <TransitionGroup name="list" tag="div" class="listings-grid" role="list" :aria-label="`Список из ${paginatedFlats.length} квартир`">
+            <ListingCard
+              v-for="(flat, index) in paginatedFlats"
+              :key="flat.id"
+              :flat="flat"
+              role="listitem"
+              :style="{ '--delay': `${index * 0.05}s` }"
+            />
+          </TransitionGroup>
+          
+          <nav class="pagination-wrapper" v-if="totalPages > 1" aria-label="Навигация по страницам">
+            <ElPagination
+              v-model:current-page="currentPage"
+              :page-size="pageSize"
+              :total="filteredFlats.length"
+              layout="prev, pager, next"
+              @current-change="handlePageChange"
+              class="pagination"
+              :aria-label="`Страница ${currentPage} из ${totalPages}`"
+            />
+          </nav>
+        </template>
       </template>
     </template>
   </section>
@@ -194,6 +205,8 @@ const getResultsCountText = computed(() => {
   display: flex;
   flex-direction: column;
   gap: clamp(20px, 5vw, 32px);
+  position: relative;
+  min-height: 200px;
 }
 
 .listings-grid {
@@ -202,10 +215,81 @@ const getResultsCountText = computed(() => {
   gap: clamp(16px, 4vw, 24px);
 }
 
+.list-enter-active {
+  animation: fadeInCard 0.4s ease-out;
+  animation-delay: var(--delay, 0s);
+  animation-fill-mode: both;
+}
+
+.list-leave-active {
+  transition: all 0.3s ease;
+}
+
+.list-enter-from {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+}
+
+.list-leave-to {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+@keyframes fadeInCard {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: clamp(14px, 3.5vw, 16px);
+  color: var(--color-text);
+  opacity: 0.7;
+}
+
 .pagination-wrapper {
   display: flex;
   justify-content: center;
   padding: clamp(16px, 4vw, 24px) 0;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 :deep(.el-pagination) {

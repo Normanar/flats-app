@@ -217,6 +217,19 @@ const applyFilters = () => {
   background: var(--color-card);
   border: 1px solid var(--color-border);
   box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+  transition: all 0.3s ease;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .filters-header {
@@ -293,12 +306,14 @@ const applyFilters = () => {
 
 .reset-button {
   flex: 1;
-  height: clamp(40px, 9vw, 44px);
+  height: clamp(44px, 10vw, 48px);
   min-height: 44px;
   font-weight: 600;
   font-size: clamp(13px, 3.2vw, 14px);
   border-color: var(--color-primary);
   color: var(--color-primary);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .reset-button:hover {
@@ -309,12 +324,14 @@ const applyFilters = () => {
 
 .apply-button {
   flex: 2;
-  height: clamp(40px, 9vw, 44px);
+  height: clamp(44px, 10vw, 48px);
   min-height: 44px;
   font-weight: 600;
   font-size: clamp(13px, 3.2vw, 14px);
   background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
   border: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .apply-button:hover {
@@ -403,10 +420,10 @@ const applyFilters = () => {
 }
 
 .room-button {
-  min-width: clamp(40px, 9vw, 44px);
-  height: clamp(40px, 9vw, 44px);
+  min-width: clamp(44px, 10vw, 48px);
+  height: clamp(44px, 10vw, 48px);
   min-height: 44px;
-  padding: 0 clamp(10px, 2.5vw, 12px);
+  padding: 0 clamp(12px, 3vw, 14px);
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: 6px;
@@ -418,6 +435,8 @@ const applyFilters = () => {
   display: flex;
   align-items: center;
   justify-content: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .room-button:hover {
