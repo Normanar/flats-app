@@ -65,7 +65,7 @@ onMounted(() => {
     allFlats.value = validatedFlats
   } catch (error) {
     loadError.value = 'Произошла ошибка при загрузке данных. Попробуйте позже.'
-    console.error('Ошибка загрузки квартир:', error)
+    console.error('Ошибка при загрузке квартир', error)
     allFlats.value = []
   } finally {
     isLoading.value = false

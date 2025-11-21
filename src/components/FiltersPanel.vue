@@ -42,7 +42,7 @@ onMounted(() => {
       allAddresses.value = [...new Set(addresses)]
     }
   } catch (error) {
-    console.error('Ошибка загрузки адресов:', error)
+    console.error('Ошибка при загрузке адресов', error)
     allAddresses.value = []
   }
 })
@@ -64,7 +64,7 @@ const searchAddresses = (queryString: string, callback: (suggestions: Array<{ va
     clearTimeout(debounceTimer.value)
   }
 
-  debounceTimer.value = window.setTimeout(() => {
+  debounceTimer.value = setTimeout(() => {
     const searchTerm = queryString.toLowerCase().trim()
     
     if (searchTerm.length === 0) {
