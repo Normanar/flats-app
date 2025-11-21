@@ -71,7 +71,7 @@ const searchAddresses = (queryString: string, callback: (suggestions: Array<{ va
       .map(address => ({ value: address }))
 
     callback(suggestions)
-  }, 1000)
+  }, 500)
 }
 
 const emit = defineEmits<{
@@ -125,45 +125,53 @@ const applyFilters = () => {
     <div class="filters-content">
       <div class="filters-row">
         <div class="filter-group">
-          <label class="filter-label">Площадь квартиры (м²)</label>
-          <div class="filter-range">
+          <label class="filter-label" for="area-from-input">Площадь квартиры (м²)</label>
+          <div class="filter-range" role="group" aria-label="Диапазон площади">
             <ElInputNumber
+              id="area-from-input"
               v-model="filters.areaFrom"
               :min="0"
               :precision="1"
               :controls="false"
               placeholder="От"
               :class="['filter-input', { 'filter-input-error': !isAreaRangeValid }]"
+              :aria-invalid="!isAreaRangeValid"
+              :aria-describedby="areaValidationError ? 'area-error' : undefined"
             />
-            <span class="range-separator">—</span>
+            <span class="range-separator" aria-hidden="true">—</span>
             <ElInputNumber
+              id="area-to-input"
               v-model="filters.areaTo"
               :min="0"
               :precision="1"
               :controls="false"
               placeholder="До"
               :class="['filter-input', { 'filter-input-error': !isAreaRangeValid }]"
+              :aria-invalid="!isAreaRangeValid"
+              :aria-describedby="areaValidationError ? 'area-error' : undefined"
             />
           </div>
-          <div v-if="areaValidationError" class="validation-error">
+          <div v-if="areaValidationError" id="area-error" class="validation-error" role="alert">
             {{ areaValidationError }}
           </div>
         </div>
 
         <div class="filter-group">
-          <div class="rooms-filter">
-            <span class="rooms-label">Квартиры</span>
-            <div class="rooms-buttons">
+          <div class="rooms-filter" role="group" aria-label="Количество комнат">
+            <span class="rooms-label" id="rooms-label">Квартиры</span>
+            <div class="rooms-buttons" role="group" aria-labelledby="rooms-label">
               <button
                 v-for="room in [1, 2, 3, 4, 5]"
                 :key="room"
                 @click="toggleRoom(room)"
                 :class="['room-button', { active: isRoomSelected(room) }]"
+                :aria-pressed="isRoomSelected(room)"
+                :aria-label="`${room === 5 ? '5 и более' : room} ${room === 1 ? 'комната' : room < 5 ? 'комнаты' : 'комнат'}`"
               >
                 {{ room === 5 ? '5+' : room }}
               </button>
             </div>
-            <span class="rooms-suffix">— КОМН.</span>
+            <span class="rooms-suffix" aria-hidden="true">— КОМН.</span>
           </div>
         </div>
       </div>
@@ -181,13 +189,20 @@ const applyFilters = () => {
         />
       </div>
 
-      <div class="filters-actions">
-        <ElButton @click="resetFilters" class="reset-button">Сбросить</ElButton>
+      <div class="filters-actions" role="group" aria-label="Действия с фильтрами">
+        <ElButton 
+          @click="resetFilters" 
+          class="reset-button"
+          aria-label="Сбросить все фильтры"
+        >
+          Сбросить
+        </ElButton>
         <ElButton 
           type="primary" 
           @click="applyFilters" 
           class="apply-button"
           :disabled="!isAreaRangeValid"
+          :aria-label="isAreaRangeValid ? 'Применить фильтры' : 'Исправьте ошибки в фильтрах перед применением'"
         >
           Показать результат
         </ElButton>

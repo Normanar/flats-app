@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+
 interface Flat {
   id: number
   price: number
@@ -8,9 +10,12 @@ interface Flat {
   image: string
 }
 
-defineProps<{
+const props = defineProps<{
   flat: Flat
 }>()
+
+const imageError = ref(false)
+const imageLoaded = ref(false)
 
 const formatPrice = (price: number): string => {
   return new Intl.NumberFormat('ru-RU', {
@@ -19,28 +24,48 @@ const formatPrice = (price: number): string => {
     maximumFractionDigits: 0
   }).format(price)
 }
+
+const handleImageError = () => {
+  imageError.value = true
+}
+
+const handleImageLoad = () => {
+  imageLoaded.value = true
+}
 </script>
 
 <template>
-  <div class="listing-card">
+  <article class="listing-card" role="article" :aria-label="`Квартира по адресу ${flat.address}, ${flat.rooms} комнат, ${flat.area} м²`">
     <div class="card-image">
-      <img :src="flat.image" :alt="flat.address" />
+      <img 
+        v-if="!imageError"
+        :src="flat.image" 
+        :alt="`Фото квартиры по адресу ${flat.address}`"
+        loading="lazy"
+        @error="handleImageError"
+        @load="handleImageLoad"
+        :class="{ 'image-loading': !imageLoaded }"
+      />
+      <div v-else class="image-error">
+        <span aria-hidden="true">📷</span>
+        <span class="sr-only">Изображение недоступно</span>
+      </div>
     </div>
     <div class="card-content">
-      <div class="card-price">{{ formatPrice(flat.price) }}</div>
-      <div class="card-info">
+      <div class="card-price" aria-label="Цена">{{ formatPrice(flat.price) }}</div>
+      <div class="card-info" role="group" aria-label="Характеристики квартиры">
         <div class="info-item">
           <span class="info-label">Площадь:</span>
-          <span class="info-value">{{ flat.area }} м²</span>
+          <span class="info-value" aria-label="Площадь">{{ flat.area }} м²</span>
         </div>
         <div class="info-item">
           <span class="info-label">Комнат:</span>
-          <span class="info-value">{{ flat.rooms }}</span>
+          <span class="info-value" aria-label="Количество комнат">{{ flat.rooms }}</span>
         </div>
       </div>
-      <div class="card-address">{{ flat.address }}</div>
+      <div class="card-address" aria-label="Адрес">{{ flat.address }}</div>
     </div>
-  </div>
+  </article>
 </template>
 
 <style scoped>
@@ -73,7 +98,35 @@ const formatPrice = (price: number): string => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.card-image img.image-loading {
+  opacity: 0.7;
+}
+
+.image-error {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-background);
+  color: var(--color-text);
+  opacity: 0.5;
+  font-size: 48px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 .listing-card:hover .card-image img {
@@ -149,3 +202,4 @@ const formatPrice = (price: number): string => {
   }
 }
 </style>
+

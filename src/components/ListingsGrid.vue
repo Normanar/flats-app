@@ -148,31 +148,32 @@ const getResultsCountText = computed(() => {
 </script>
 
 <template>
-  <div class="listings-container">
-    <div v-if="loadError" class="error-message">
+  <section class="listings-container" aria-label="Список квартир">
+    <div v-if="loadError" class="error-message" role="alert" aria-live="polite">
       {{ loadError }}
     </div>
     <template v-else>
-      <div v-if="getResultsCountText" class="results-count">
+      <div v-if="getResultsCountText" class="results-count" aria-live="polite">
         {{ getResultsCountText }}
       </div>
       
-      <div v-if="filteredFlats.length === 0 && hasActiveFilters" class="empty-message">
+      <div v-if="filteredFlats.length === 0 && hasActiveFilters" class="empty-message" role="status" aria-live="polite">
         Ничего не найдено
       </div>
-      <div v-else-if="filteredFlats.length === 0" class="empty-message">
+      <div v-else-if="filteredFlats.length === 0" class="empty-message" role="status" aria-live="polite">
         Квартиры не найдены
       </div>
       <template v-else>
-        <div class="listings-grid">
+        <div class="listings-grid" role="list" :aria-label="`Список из ${paginatedFlats.length} квартир`">
           <ListingCard
             v-for="flat in paginatedFlats"
             :key="flat.id"
             :flat="flat"
+            role="listitem"
           />
         </div>
         
-        <div class="pagination-wrapper" v-if="totalPages > 1">
+        <nav class="pagination-wrapper" v-if="totalPages > 1" aria-label="Навигация по страницам">
           <ElPagination
             v-model:current-page="currentPage"
             :page-size="pageSize"
@@ -180,11 +181,12 @@ const getResultsCountText = computed(() => {
             layout="prev, pager, next"
             @current-change="handlePageChange"
             class="pagination"
+            :aria-label="`Страница ${currentPage} из ${totalPages}`"
           />
-        </div>
+        </nav>
       </template>
     </template>
-  </div>
+  </section>
 </template>
 
 <style scoped>
