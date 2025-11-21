@@ -169,8 +169,9 @@ const applyFilters = () => {
       </div>
 
       <div class="filter-group">
-        <label class="filter-label">Адрес</label>
+        <label for="address-input" class="filter-label">Адрес</label>
         <ElAutocomplete
+          id="address-input"
           v-model="filters.address"
           :fetch-suggestions="searchAddresses"
           placeholder="Введите адрес для поиска"

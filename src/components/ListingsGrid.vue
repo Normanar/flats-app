@@ -115,6 +115,36 @@ const handlePageChange = (page: number) => {
   currentPage.value = page
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
+
+const hasActiveFilters = computed(() => {
+  if (!props.filters) return false
+  const { areaFrom, areaTo, selectedRooms, address } = props.filters
+  return (
+    areaFrom !== null ||
+    areaTo !== null ||
+    (selectedRooms && selectedRooms.length > 0) ||
+    (address && address.trim() !== '')
+  )
+})
+
+const getResultsCountText = computed(() => {
+  const count = filteredFlats.value.length
+  if (count === 0) return ''
+  
+  const lastDigit = count % 10
+  const lastTwoDigits = count % 100
+  
+  let word = 'квартир'
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
+    word = 'квартир'
+  } else if (lastDigit === 1) {
+    word = 'квартира'
+  } else if (lastDigit >= 2 && lastDigit <= 4) {
+    word = 'квартиры'
+  }
+  
+  return `Найдено ${count} ${word}`
+})
 </script>
 
 <template>
@@ -122,28 +152,37 @@ const handlePageChange = (page: number) => {
     <div v-if="loadError" class="error-message">
       {{ loadError }}
     </div>
-    <div v-else-if="paginatedFlats.length === 0" class="empty-message">
-      Квартиры не найдены
-    </div>
     <template v-else>
-      <div class="listings-grid">
-        <ListingCard
-          v-for="flat in paginatedFlats"
-          :key="flat.id"
-          :flat="flat"
-        />
+      <div v-if="getResultsCountText" class="results-count">
+        {{ getResultsCountText }}
       </div>
       
-      <div class="pagination-wrapper" v-if="totalPages > 1">
-        <ElPagination
-          v-model:current-page="currentPage"
-          :page-size="pageSize"
-          :total="filteredFlats.length"
-          layout="prev, pager, next"
-          @current-change="handlePageChange"
-          class="pagination"
-        />
+      <div v-if="filteredFlats.length === 0 && hasActiveFilters" class="empty-message">
+        Ничего не найдено
       </div>
+      <div v-else-if="filteredFlats.length === 0" class="empty-message">
+        Квартиры не найдены
+      </div>
+      <template v-else>
+        <div class="listings-grid">
+          <ListingCard
+            v-for="flat in paginatedFlats"
+            :key="flat.id"
+            :flat="flat"
+          />
+        </div>
+        
+        <div class="pagination-wrapper" v-if="totalPages > 1">
+          <ElPagination
+            v-model:current-page="currentPage"
+            :page-size="pageSize"
+            :total="filteredFlats.length"
+            layout="prev, pager, next"
+            @current-change="handlePageChange"
+            class="pagination"
+          />
+        </div>
+      </template>
     </template>
   </div>
 </template>
@@ -236,6 +275,14 @@ const handlePageChange = (page: number) => {
   font-size: 14px;
   text-align: center;
   margin: 24px 0;
+}
+
+.results-count {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--color-text);
+  opacity: 0.7;
+  font-weight: 500;
 }
 
 .empty-message {
