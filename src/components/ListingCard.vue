@@ -10,7 +10,7 @@ interface Flat {
   image: string
 }
 
-const props = defineProps<{
+defineProps<{
   flat: Flat
 }>()
 
