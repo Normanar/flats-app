@@ -59,7 +59,6 @@ const formatPrice = (price: number): string => {
 .listing-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
-  border-color: var(--color-primary);
 }
 
 .card-image {

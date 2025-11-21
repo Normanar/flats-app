@@ -97,44 +97,46 @@ const applyFilters = () => {
     </template>
 
     <div class="filters-content">
-      <div class="filter-group">
-        <label class="filter-label">Площадь квартиры (м²)</label>
-        <div class="filter-range">
-          <ElInputNumber
-            v-model="filters.areaFrom"
-            :min="0"
-            :max="filters.areaTo || 1000"
-            :precision="1"
-            :controls="false"
-            placeholder="От"
-            class="filter-input"
-          />
-          <span class="range-separator">—</span>
-          <ElInputNumber
-            v-model="filters.areaTo"
-            :min="filters.areaFrom || 0"
-            :precision="1"
-            :controls="false"
-            placeholder="До"
-            class="filter-input"
-          />
-        </div>
-      </div>
-
-      <div class="filter-group">
-        <div class="rooms-filter">
-          <span class="rooms-label">Квартиры</span>
-          <div class="rooms-buttons">
-            <button
-              v-for="room in [1, 2, 3, 4, 5]"
-              :key="room"
-              @click="toggleRoom(room)"
-              :class="['room-button', { active: isRoomSelected(room) }]"
-            >
-              {{ room === 5 ? '5+' : room }}
-            </button>
+      <div class="filters-row">
+        <div class="filter-group">
+          <label class="filter-label">Площадь квартиры (м²)</label>
+          <div class="filter-range">
+            <ElInputNumber
+              v-model="filters.areaFrom"
+              :min="0"
+              :max="filters.areaTo || 1000"
+              :precision="1"
+              :controls="false"
+              placeholder="От"
+              class="filter-input"
+            />
+            <span class="range-separator">—</span>
+            <ElInputNumber
+              v-model="filters.areaTo"
+              :min="filters.areaFrom || 0"
+              :precision="1"
+              :controls="false"
+              placeholder="До"
+              class="filter-input"
+            />
           </div>
-          <span class="rooms-suffix">— КОМН.</span>
+        </div>
+
+        <div class="filter-group">
+          <div class="rooms-filter">
+            <span class="rooms-label">Квартиры</span>
+            <div class="rooms-buttons">
+              <button
+                v-for="room in [1, 2, 3, 4, 5]"
+                :key="room"
+                @click="toggleRoom(room)"
+                :class="['room-button', { active: isRoomSelected(room) }]"
+              >
+                {{ room === 5 ? '5+' : room }}
+              </button>
+            </div>
+            <span class="rooms-suffix">— КОМН.</span>
+          </div>
         </div>
       </div>
 
@@ -174,7 +176,7 @@ const applyFilters = () => {
 
 .filters-header h3 {
   margin: 0;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--color-primary);
   background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
@@ -186,20 +188,27 @@ const applyFilters = () => {
 .filters-content {
   display: flex;
   flex-direction: column;
+  gap: 16px;
+}
+
+.filters-row {
+  display: flex;
   gap: 24px;
+  align-items: flex-end;
 }
 
 .filter-group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  flex: 1;
 }
 
 .filter-label {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--color-text);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .filter-range {
@@ -220,21 +229,22 @@ const applyFilters = () => {
   color: var(--color-primary);
   opacity: 0.8;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .filters-actions {
   display: flex;
-  gap: 12px;
-  margin-top: 8px;
-  padding-top: 20px;
-  border-top: 2px solid var(--color-border);
+  gap: 10px;
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
 }
 
 .reset-button {
   flex: 1;
-  height: 44px;
+  height: 36px;
   font-weight: 600;
+  font-size: 14px;
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
@@ -247,8 +257,9 @@ const applyFilters = () => {
 
 .apply-button {
   flex: 2;
-  height: 44px;
+  height: 36px;
   font-weight: 600;
+  font-size: 14px;
   background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
   border: none;
 }
@@ -262,8 +273,16 @@ const applyFilters = () => {
 :deep(.el-input__wrapper) {
   background-color: var(--color-background);
   border-color: var(--color-border);
-  border-width: 2px;
+  border-width: 1px;
   transition: all 0.2s ease;
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+:deep(.el-input__inner) {
+  font-size: 14px;
+  height: 36px;
+  line-height: 36px;
 }
 
 :deep(.el-input__wrapper:hover) {
@@ -280,6 +299,17 @@ const applyFilters = () => {
   width: 100%;
 }
 
+:deep(.el-input-number .el-input__wrapper) {
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+:deep(.el-input-number .el-input__inner) {
+  font-size: 14px;
+  height: 36px;
+  line-height: 36px;
+}
+
 :deep(.el-input-number__increase),
 :deep(.el-input-number__decrease) {
   color: var(--color-primary);
@@ -291,41 +321,42 @@ const applyFilters = () => {
 }
 
 :deep(.el-card__header) {
-  padding: 20px 24px;
-  border-bottom: 2px solid var(--color-border);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
   background: linear-gradient(to bottom, rgba(59, 130, 246, 0.03), transparent);
 }
 
 :deep(.el-card__body) {
-  padding: 24px;
+  padding: 16px;
 }
 
 .rooms-filter {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: flex-end;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .rooms-label {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--color-text);
 }
 
 .rooms-buttons {
   display: flex;
-  gap: 8px;
+  gap: 6px;
 }
 
 .room-button {
-  min-width: 48px;
-  height: 48px;
-  padding: 0 16px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
   background: var(--color-card);
-  border: 2px solid var(--color-border);
-  border-radius: 8px;
-  font-size: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--color-text);
   cursor: pointer;
@@ -357,14 +388,18 @@ const applyFilters = () => {
 }
 
 .rooms-suffix {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-text);
   opacity: 0.7;
-  margin-left: auto;
 }
 
 @media (max-width: 768px) {
+  .filters-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
   .rooms-filter {
     flex-direction: column;
     align-items: flex-start;

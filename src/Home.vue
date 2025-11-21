@@ -13,7 +13,12 @@ interface Filters {
 const activeFilters = ref<Filters | null>(null)
 
 const handleApplyFilters = (filters: Filters) => {
-  activeFilters.value = { ...filters }
+  activeFilters.value = {
+    areaFrom: filters.areaFrom,
+    areaTo: filters.areaTo,
+    selectedRooms: [...filters.selectedRooms],
+    address: filters.address
+  }
 }
 </script>
 
