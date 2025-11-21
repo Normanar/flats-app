@@ -191,19 +191,19 @@ const getResultsCountText = computed(() => {
 .listings-container {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: clamp(20px, 5vw, 32px);
 }
 
 .listings-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 24px;
+  gap: clamp(16px, 4vw, 24px);
 }
 
 .pagination-wrapper {
   display: flex;
   justify-content: center;
-  padding: 24px 0;
+  padding: clamp(16px, 4vw, 24px) 0;
 }
 
 :deep(.el-pagination) {
@@ -227,9 +227,10 @@ const getResultsCountText = computed(() => {
   font-weight: 600;
   transition: all 0.2s ease;
   border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
+  width: clamp(40px, 9vw, 44px);
+  height: clamp(40px, 9vw, 44px);
+  min-width: clamp(40px, 9vw, 44px);
+  min-height: 44px;
 }
 
 :deep(.el-pagination .btn-prev:hover),
@@ -248,9 +249,10 @@ const getResultsCountText = computed(() => {
   font-weight: 600;
   transition: all 0.2s ease;
   border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
+  width: clamp(40px, 9vw, 44px);
+  height: clamp(40px, 9vw, 44px);
+  min-width: clamp(40px, 9vw, 44px);
+  min-height: 44px;
 }
 
 :deep(.el-pagination .number:hover) {
@@ -267,36 +269,69 @@ const getResultsCountText = computed(() => {
 }
 
 .error-message {
-  padding: 24px;
+  padding: clamp(16px, 4vw, 24px);
   background-color: #fef2f2;
   border: 1px solid #fecaca;
   border-radius: 12px;
   color: #dc2626;
-  font-size: 14px;
+  font-size: clamp(13px, 3.2vw, 14px);
   text-align: center;
-  margin: 24px 0;
+  margin: clamp(16px, 4vw, 24px) 0;
 }
 
 .results-count {
-  margin-bottom: 16px;
-  font-size: 14px;
+  margin-bottom: clamp(12px, 3vw, 16px);
+  font-size: clamp(13px, 3.2vw, 14px);
   color: var(--color-text);
   opacity: 0.7;
   font-weight: 500;
 }
 
 .empty-message {
-  padding: 48px 24px;
+  padding: clamp(32px, 8vw, 48px) clamp(16px, 4vw, 24px);
   text-align: center;
   color: var(--color-text);
   opacity: 0.6;
-  font-size: 16px;
+  font-size: clamp(14px, 3.5vw, 16px);
+}
+
+@media (max-width: 992px) {
+  .listings-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
 }
 
 @media (max-width: 768px) {
   .listings-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 16px;
+  }
+  
+  .listings-container {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .listings-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .listings-container {
+    gap: 16px;
+  }
+  
+  .pagination-wrapper {
+    padding: 16px 0;
+  }
+  
+  :deep(.el-pagination) {
+    gap: 8px;
+  }
+  
+  :deep(.el-pagination .el-pager) {
+    gap: 8px;
   }
 }
 </style>

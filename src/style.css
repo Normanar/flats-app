@@ -9,11 +9,13 @@
 body {
   margin: 0;
   padding: 0;
+  font-size: clamp(14px, 3.5vw, 16px);
+  line-height: 1.5;
 }
 
 .container {
   width: 100%;
-  padding: 0 15px;
+  padding: 0 clamp(12px, 3vw, 15px);
   margin: 0 auto;
 }
 
@@ -36,23 +38,27 @@ body {
 @media (min-width: 576px) {
   .container {
     max-width: 540px;
+    padding: 0 15px;
   }
 }
 
 @media (min-width: 768px) {
   .container {
     max-width: 720px;
+    padding: 0 20px;
   }
 }
 
 @media (min-width: 992px) {
   .container {
     max-width: 960px;
+    padding: 0 24px;
   }
 }
 
 @media (min-width: 1200px) {
   .container {
     max-width: 1000px;
+    padding: 0 24px;
   }
 }

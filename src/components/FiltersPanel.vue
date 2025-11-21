@@ -212,7 +212,7 @@ const applyFilters = () => {
 
 .filters-header h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: clamp(14px, 3.5vw, 16px);
   font-weight: 700;
   color: var(--color-primary);
   background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
@@ -241,7 +241,7 @@ const applyFilters = () => {
 }
 
 .filter-label {
-  font-size: 13px;
+  font-size: clamp(12px, 3vw, 13px);
   font-weight: 600;
   color: var(--color-text);
   margin-bottom: 2px;
@@ -265,7 +265,7 @@ const applyFilters = () => {
   color: var(--color-primary);
   opacity: 0.8;
   font-weight: 600;
-  font-size: 14px;
+  font-size: clamp(13px, 3.2vw, 14px);
 }
 
 .filters-actions {
@@ -278,9 +278,10 @@ const applyFilters = () => {
 
 .reset-button {
   flex: 1;
-  height: 36px;
+  height: clamp(40px, 9vw, 44px);
+  min-height: 44px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: clamp(13px, 3.2vw, 14px);
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
@@ -293,9 +294,10 @@ const applyFilters = () => {
 
 .apply-button {
   flex: 2;
-  height: 36px;
+  height: clamp(40px, 9vw, 44px);
+  min-height: 44px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: clamp(13px, 3.2vw, 14px);
   background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
   border: none;
 }
@@ -311,14 +313,14 @@ const applyFilters = () => {
   border-color: var(--color-border);
   border-width: 1px;
   transition: all 0.2s ease;
-  min-height: 36px;
-  padding: 0 12px;
+  min-height: clamp(40px, 9vw, 44px);
+  padding: 0 clamp(10px, 2.5vw, 12px);
 }
 
 :deep(.el-input__inner) {
-  font-size: 14px;
-  height: 36px;
-  line-height: 36px;
+  font-size: clamp(13px, 3.2vw, 14px);
+  height: clamp(40px, 9vw, 44px);
+  line-height: clamp(40px, 9vw, 44px);
 }
 
 :deep(.el-input__wrapper:hover) {
@@ -336,14 +338,14 @@ const applyFilters = () => {
 }
 
 :deep(.el-input-number .el-input__wrapper) {
-  min-height: 36px;
-  padding: 0 12px;
+  min-height: clamp(40px, 9vw, 44px);
+  padding: 0 clamp(10px, 2.5vw, 12px);
 }
 
 :deep(.el-input-number .el-input__inner) {
-  font-size: 14px;
-  height: 36px;
-  line-height: 36px;
+  font-size: clamp(13px, 3.2vw, 14px);
+  height: clamp(40px, 9vw, 44px);
+  line-height: clamp(40px, 9vw, 44px);
 }
 
 :deep(.el-input-number__increase),
@@ -375,7 +377,7 @@ const applyFilters = () => {
 }
 
 .rooms-label {
-  font-size: 13px;
+  font-size: clamp(12px, 3vw, 13px);
   font-weight: 600;
   color: var(--color-text);
 }
@@ -386,13 +388,14 @@ const applyFilters = () => {
 }
 
 .room-button {
-  min-width: 36px;
-  height: 36px;
-  padding: 0 12px;
+  min-width: clamp(40px, 9vw, 44px);
+  height: clamp(40px, 9vw, 44px);
+  min-height: 44px;
+  padding: 0 clamp(10px, 2.5vw, 12px);
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: 6px;
-  font-size: 14px;
+  font-size: clamp(13px, 3.2vw, 14px);
   font-weight: 600;
   color: var(--color-text);
   cursor: pointer;
@@ -424,14 +427,14 @@ const applyFilters = () => {
 }
 
 .rooms-suffix {
-  font-size: 12px;
+  font-size: clamp(11px, 2.5vw, 12px);
   font-weight: 600;
   color: var(--color-text);
   opacity: 0.7;
 }
 
 .validation-error {
-  font-size: 12px;
+  font-size: clamp(11px, 2.5vw, 12px);
   color: #ef4444;
   margin-top: 4px;
   font-weight: 500;
@@ -448,18 +451,70 @@ const applyFilters = () => {
 }
 
 @media (max-width: 768px) {
+  .filters-panel {
+    margin-bottom: 16px;
+  }
+  
+  .filters-content {
+    gap: 12px;
+  }
+  
   .filters-row {
     flex-direction: column;
     align-items: stretch;
+    gap: 16px;
+  }
+  
+  .filter-group {
+    gap: 6px;
   }
   
   .rooms-filter {
     flex-direction: column;
     align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .rooms-buttons {
+    width: 100%;
+    justify-content: flex-start;
   }
   
   .rooms-suffix {
     margin-left: 0;
+  }
+  
+  .filters-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .reset-button,
+  .apply-button {
+    width: 100%;
+    flex: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .filters-panel {
+    margin-bottom: 12px;
+  }
+  
+  :deep(.el-card__header) {
+    padding: 10px 12px;
+  }
+  
+  :deep(.el-card__body) {
+    padding: 12px;
+  }
+  
+  .filter-range {
+    gap: 8px;
+  }
+  
+  .rooms-buttons {
+    gap: 4px;
   }
 }
 </style>

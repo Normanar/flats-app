@@ -63,7 +63,7 @@ const formatPrice = (price: number): string => {
 
 .card-image {
   width: 100%;
-  height: 200px;
+  height: clamp(180px, 40vw, 200px);
   overflow: hidden;
   background: var(--color-background);
   position: relative;
@@ -81,7 +81,7 @@ const formatPrice = (price: number): string => {
 }
 
 .card-content {
-  padding: 16px;
+  padding: clamp(12px, 3vw, 16px);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -89,7 +89,7 @@ const formatPrice = (price: number): string => {
 }
 
 .card-price {
-  font-size: 22px;
+  font-size: clamp(18px, 4vw, 22px);
   font-weight: 700;
   color: var(--color-primary);
   background: linear-gradient(135deg, var(--color-primary) 0%, #2563EB 100%);
@@ -113,23 +113,39 @@ const formatPrice = (price: number): string => {
 }
 
 .info-label {
-  font-size: 12px;
+  font-size: clamp(11px, 2.5vw, 12px);
   color: var(--color-text);
   opacity: 0.6;
   font-weight: 500;
 }
 
 .info-value {
-  font-size: 16px;
+  font-size: clamp(14px, 3.5vw, 16px);
   font-weight: 600;
   color: var(--color-text);
 }
 
 .card-address {
-  font-size: 14px;
+  font-size: clamp(13px, 3vw, 14px);
   color: var(--color-text);
   opacity: 0.8;
   line-height: 1.5;
   flex: 1;
+}
+
+@media (max-width: 576px) {
+  .card-content {
+    padding: 12px;
+    gap: 10px;
+  }
+  
+  .card-info {
+    gap: 12px;
+    padding: 10px 0;
+  }
+  
+  .listing-card:hover {
+    transform: none;
+  }
 }
 </style>
