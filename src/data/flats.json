@@ -5,7 +5,7 @@
     "area": 42.5,
     "rooms": 1,
     "address": "ул. Кунаева, д. 10",
-    "image": "/images/flat-1.png"
+    "image": "/images/flat3.jpg"
   },
   {
     "id": 2,
@@ -13,7 +13,7 @@
     "area": 56.0,
     "rooms": 2,
     "address": "пр. Тауелсыздык, д. 25",
-    "image": "/images/flat-2.png"
+    "image": "/images/flat7.jpg"
   },
   {
     "id": 3,
@@ -21,7 +21,7 @@
     "area": 64.3,
     "rooms": 2,
     "address": "ул. Мәңгілік Ел, д. 18",
-    "image": "/images/flat-3.png"
+    "image": "/images/flat1.jpg"
   },
   {
     "id": 4,
@@ -29,7 +29,7 @@
     "area": 78.5,
     "rooms": 3,
     "address": "пр. Кабанбай батыра, д. 7",
-    "image": "/images/flat-4.png"
+    "image": "/images/flat5.jpg"
   },
   {
     "id": 5,
@@ -37,7 +37,7 @@
     "area": 92.0,
     "rooms": 3,
     "address": "ул. Сарайшық, д. 15",
-    "image": "/images/flat-5.png"
+    "image": "/images/flat2.jpg"
   },
   {
     "id": 6,
@@ -45,7 +45,7 @@
     "area": 115.7,
     "rooms": 4,
     "address": "ул. Туркестан, д. 5",
-    "image": "/images/flat-6.png"
+    "image": "/images/flat8.jpg"
   },
   {
     "id": 7,
@@ -53,7 +53,7 @@
     "area": 38.2,
     "rooms": 1,
     "address": "ул. Пушкина, д. 3",
-    "image": "/images/flat-7.png"
+    "image": "/images/flat6.jpg"
   },
   {
     "id": 8,
@@ -61,7 +61,7 @@
     "area": 49.9,
     "rooms": 1,
     "address": "пр. Абая, д. 40",
-    "image": "/images/flat-8.png"
+    "image": "/images/flat3.jpg"
   },
   {
     "id": 9,
@@ -69,7 +69,7 @@
     "area": 59.4,
     "rooms": 2,
     "address": "ул. Валиханова, д. 8",
-    "image": "/images/flat-9.png"
+    "image": "/images/flat4.jpg"
   },
   {
     "id": 10,
@@ -77,7 +77,7 @@
     "area": 71.0,
     "rooms": 2,
     "address": "ул. Бейбитшилик, д. 21",
-    "image": "/images/flat-10.png"
+    "image": "/images/flat7.jpg"
   },
   {
     "id": 11,
@@ -85,7 +85,7 @@
     "area": 80.6,
     "rooms": 3,
     "address": "ул. Достык, д. 12",
-    "image": "/images/flat-11.png"
+    "image": "/images/flat8.jpg"
   },
   {
     "id": 12,
@@ -93,7 +93,7 @@
     "area": 86.3,
     "rooms": 3,
     "address": "пр. Республики, д. 55",
-    "image": "/images/flat-12.png"
+    "image": "/images/flat1.jpg"
   },
   {
     "id": 13,
@@ -101,7 +101,7 @@
     "area": 97.8,
     "rooms": 3,
     "address": "ул. Орынбор, д. 9",
-    "image": "/images/flat-13.png"
+    "image": "/images/flat6.jpg"
   },
   {
     "id": 14,
@@ -109,7 +109,7 @@
     "area": 110.2,
     "rooms": 4,
     "address": "ул. Акмешит, д. 4",
-    "image": "/images/flat-14.png"
+    "image": "/images/flat2.jpg"
   },
   {
     "id": 15,
@@ -117,7 +117,7 @@
     "area": 123.5,
     "rooms": 4,
     "address": "ул. Алихана Букейхана, д. 2",
-    "image": "/images/flat-15.png"
+    "image": "/images/flat4.jpg"
   },
   {
     "id": 16,
@@ -125,7 +125,7 @@
     "area": 44.1,
     "rooms": 1,
     "address": "ул. Сарыарка, д. 30",
-    "image": "/images/flat-16.png"
+    "image": "/images/flat5.jpg"
   },
   {
     "id": 17,
@@ -133,7 +133,7 @@
     "area": 53.7,
     "rooms": 2,
     "address": "пр. Богенбай батыра, д. 14",
-    "image": "/images/flat-17.png"
+    "image": "/images/flat8.jpg"
   },
   {
     "id": 18,
@@ -141,7 +141,7 @@
     "area": 61.9,
     "rooms": 2,
     "address": "ул. Жубанова, д. 6",
-    "image": "/images/flat-18.png"
+    "image": "/images/flat3.jpg"
   },
   {
     "id": 19,
@@ -149,7 +149,7 @@
     "area": 76.4,
     "rooms": 3,
     "address": "ул. Тlendиева, д. 11",
-    "image": "/images/flat-19.png"
+    "image": "/images/flat6.jpg"
   },
   {
     "id": 20,
@@ -157,6 +157,7 @@
     "area": 88.8,
     "rooms": 3,
     "address": "ул. Улы Дала, д. 27",
-    "image": "/images/flat-20.png"
+    "image": "/images/flat7.jpg"
   }
 ]
+
