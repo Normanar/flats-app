@@ -33,7 +33,10 @@ const isLoading = ref(true)
 onMounted(() => {
   try {
     if (!flatsData || !Array.isArray(flatsData)) {
-      throw new Error('Неверный формат данных')
+      loadError.value = 'Произошла ошибка при загрузке данных. Попробуйте позже.'
+      allFlats.value = []
+      isLoading.value = false
+      return
     }
     
     const flats = flatsData as Flat[]
@@ -53,7 +56,10 @@ onMounted(() => {
     })
     
     if (validatedFlats.length === 0) {
-      throw new Error('Нет валидных данных о квартирах')
+      loadError.value = 'Произошла ошибка при загрузке данных. Попробуйте позже.'
+      allFlats.value = []
+      isLoading.value = false
+      return
     }
     
     allFlats.value = validatedFlats
@@ -219,26 +225,6 @@ const getResultsCountText = computed(() => {
   width: 100%;
   max-width: 100%;
   overflow: hidden;
-}
-
-.list-enter-active {
-  animation: fadeInCard 0.4s ease-out;
-  animation-delay: var(--delay, 0s);
-  animation-fill-mode: both;
-}
-
-.list-leave-active {
-  transition: all 0.3s ease;
-}
-
-.list-enter-from {
-  opacity: 0;
-  transform: translateY(20px) scale(0.95);
-}
-
-.list-leave-to {
-  opacity: 0;
-  transform: scale(0.9);
 }
 
 @keyframes fadeInCard {

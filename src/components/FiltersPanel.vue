@@ -34,9 +34,16 @@ const allAddresses = ref<string[]>([])
 const debounceTimer = ref<number | null>(null)
 
 onMounted(() => {
-  if (Array.isArray(flatsData)) {
-    const addresses = flatsData.map((flat: { address: string }) => flat.address)
-    allAddresses.value = [...new Set(addresses)]
+  try {
+    if (Array.isArray(flatsData)) {
+      const addresses = flatsData
+        .map((flat: { address: string }) => flat?.address)
+        .filter((address): address is string => typeof address === 'string' && address.length > 0)
+      allAddresses.value = [...new Set(addresses)]
+    }
+  } catch (error) {
+    console.error('Ошибка загрузки адресов:', error)
+    allAddresses.value = []
   }
 })
 
