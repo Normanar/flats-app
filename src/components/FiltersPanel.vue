@@ -219,6 +219,9 @@ const applyFilters = () => {
   box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
   transition: all 0.3s ease;
   animation: slideDown 0.3s ease-out;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 @keyframes slideDown {
@@ -279,14 +282,19 @@ const applyFilters = () => {
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .filter-input {
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .filter-input-full {
   width: 100%;
+  max-width: 100%;
 }
 
 .range-separator {
@@ -367,6 +375,8 @@ const applyFilters = () => {
 
 :deep(.el-input-number) {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 :deep(.el-input-number .el-input__wrapper) {
@@ -417,6 +427,9 @@ const applyFilters = () => {
 .rooms-buttons {
   display: flex;
   gap: 6px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 100%;
 }
 
 .room-button {
@@ -491,26 +504,35 @@ const applyFilters = () => {
   
   .filters-content {
     gap: 12px;
+    width: 100%;
+    max-width: 100%;
   }
   
   .filters-row {
     flex-direction: column;
     align-items: stretch;
     gap: 16px;
+    width: 100%;
+    max-width: 100%;
   }
   
   .filter-group {
     gap: 6px;
+    width: 100%;
+    max-width: 100%;
   }
   
   .rooms-filter {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
+    width: 100%;
+    max-width: 100%;
   }
   
   .rooms-buttons {
     width: 100%;
+    max-width: 100%;
     justify-content: flex-start;
   }
   
@@ -521,12 +543,59 @@ const applyFilters = () => {
   .filters-actions {
     flex-direction: column;
     gap: 8px;
+    width: 100%;
+    max-width: 100%;
   }
   
   .reset-button,
   .apply-button {
     width: 100%;
+    max-width: 100%;
     flex: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .filters-panel {
+    margin-bottom: 12px;
+  }
+  
+  .filters-content {
+    gap: 10px;
+  }
+  
+  .filters-row {
+    gap: 12px;
+  }
+  
+  .filter-range {
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .filter-input {
+    max-width: calc(50% - 4px);
+  }
+  
+  :deep(.el-input-number) {
+    max-width: 100%;
+  }
+  
+  :deep(.el-input-number .el-input__wrapper) {
+    max-width: 100%;
+  }
+  
+  .rooms-buttons {
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .room-button {
+    flex: 1;
+    min-width: calc(33.333% - 4px);
+    max-width: calc(33.333% - 4px);
   }
 }
 
@@ -549,6 +618,52 @@ const applyFilters = () => {
   
   .rooms-buttons {
     gap: 4px;
+  }
+}
+
+@media (max-width: 400px) {
+  .filters-panel {
+    margin-bottom: 10px;
+  }
+  
+  :deep(.el-card__header) {
+    padding: 8px 10px;
+  }
+  
+  :deep(.el-card__header h3) {
+    font-size: 14px;
+  }
+  
+  :deep(.el-card__body) {
+    padding: 10px;
+  }
+  
+  .filters-content {
+    gap: 10px;
+  }
+  
+  .filters-row {
+    gap: 12px;
+  }
+  
+  .filter-range {
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+  }
+  
+  .range-separator {
+    display: none;
+  }
+  
+  .rooms-buttons {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  
+  .room-button {
+    flex: 1;
+    min-width: calc(50% - 3px);
   }
 }
 </style>

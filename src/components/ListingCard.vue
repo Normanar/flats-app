@@ -79,6 +79,8 @@ const handleImageLoad = () => {
   display: flex;
   flex-direction: column;
   height: 100%;
+  width: 100%;
+  max-width: 100%;
 }
 
 .listing-card:hover {
@@ -198,6 +200,16 @@ const handleImageLoad = () => {
   flex: 1;
 }
 
+@media (max-width: 768px) {
+  .card-image {
+    height: clamp(160px, 35vw, 180px);
+  }
+  
+  .card-content {
+    padding: 14px;
+  }
+}
+
 @media (max-width: 576px) {
   .card-content {
     padding: 12px;
@@ -211,6 +223,22 @@ const handleImageLoad = () => {
   
   .listing-card:hover {
     transform: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .card-image {
+    height: 150px;
+  }
+  
+  .card-content {
+    padding: 10px;
+    gap: 8px;
+  }
+  
+  .card-info {
+    gap: 10px;
+    padding: 8px 0;
   }
 }
 </style>

@@ -207,12 +207,18 @@ const getResultsCountText = computed(() => {
   gap: clamp(20px, 5vw, 32px);
   position: relative;
   min-height: 200px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 .listings-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: clamp(16px, 4vw, 24px);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 .list-enter-active {
@@ -391,10 +397,43 @@ const getResultsCountText = computed(() => {
   .listings-grid {
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 16px;
+    width: 100%;
+    max-width: 100%;
   }
   
   .listings-container {
     gap: 20px;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .listings-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .listings-container {
+    gap: 16px;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .pagination-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 16px 0;
+  }
+  
+  :deep(.el-pagination) {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
   }
 }
 
@@ -418,6 +457,47 @@ const getResultsCountText = computed(() => {
   
   :deep(.el-pagination .el-pager) {
     gap: 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .listings-grid {
+    gap: 10px;
+  }
+  
+  .listings-container {
+    gap: 12px;
+  }
+  
+  .results-count {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  
+  .empty-message {
+    padding: 32px 12px;
+    font-size: 14px;
+  }
+  
+  .pagination-wrapper {
+    padding: 12px 0;
+  }
+  
+  :deep(.el-pagination) {
+    gap: 6px;
+  }
+  
+  :deep(.el-pagination .el-pager) {
+    gap: 6px;
+  }
+  
+  :deep(.el-pagination .btn-prev),
+  :deep(.el-pagination .btn-next),
+  :deep(.el-pagination .number) {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
   }
 }
 </style>
